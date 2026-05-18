@@ -1,4 +1,4 @@
-import 'package:flame/camera.dart';
+import 'package:flame/components.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/foundation.dart';
 import 'game_input.dart';
@@ -40,11 +40,23 @@ class RetroFighterGame extends FlameGame {
 
   RetroFighterGame({required this.input});
 
+  void _fitCamera() {
+    final h = canvasSize.y;
+    if (h <= 0) return;
+    camera.viewfinder.zoom = h / _worldH;
+    camera.viewfinder.position = Vector2(_worldW / 2, _worldH / 2);
+    camera.viewfinder.anchor = Anchor.center;
+  }
+
+  @override
+  void onGameResize(Vector2 size) {
+    super.onGameResize(size);
+    _fitCamera();
+  }
+
   @override
   Future<void> onLoad() async {
-    camera.viewport = FixedResolutionViewport(
-      resolution: Vector2(_worldW, _worldH),
-    );
+    _fitCamera();
 
     await world.add(ArenaBackground());
 

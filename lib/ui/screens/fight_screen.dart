@@ -47,36 +47,34 @@ class _FightScreenState extends State<FightScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.black,
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final totalH = constraints.maxHeight;
-            final controllerH = (totalH * 0.30).clamp(90.0, 160.0);
-            final gameH = totalH - controllerH;
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final totalH = constraints.maxHeight;
+          final controllerH = (totalH * 0.30).clamp(90.0, 160.0);
+          final gameH = totalH - controllerH;
 
-            return Column(
-              children: [
-                SizedBox(
-                  height: gameH,
-                  child: GameWidget<RetroFighterGame>(
-                    game: _game,
-                    overlayBuilderMap: {
-                      'countdown': (context, game) => _buildCountdown(context, game),
-                    },
-                  ),
+          return Column(
+            children: [
+              SizedBox(
+                height: gameH,
+                child: GameWidget<RetroFighterGame>(
+                  game: _game,
+                  overlayBuilderMap: {
+                    'countdown': (context, game) => _buildCountdown(context, game),
+                  },
                 ),
-                SizedBox(
-                  height: controllerH,
-                  child: NesControllerWidget(
-                    input: _input,
-                    onStart: _game.togglePause,
-                    onSelect: () {}, // future: quit to menu
-                  ),
+              ),
+              SizedBox(
+                height: controllerH,
+                child: NesControllerWidget(
+                  input: _input,
+                  onStart: _game.togglePause,
+                  onSelect: () {},
                 ),
-              ],
-            );
-          },
-        ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
